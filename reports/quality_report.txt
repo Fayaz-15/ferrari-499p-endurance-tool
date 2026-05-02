@@ -1,0 +1,8 @@
+=================================== 
+ FERRARI TOOL CODE QUALITY REPORT   
+ Generated: 01-05-2026 20:29:52.12           
+=================================== 
+flake8 errors: 5       
+pylint score: 9.82/10        
+pytest results: See reports/pytest_output.txt 
+=================================== 

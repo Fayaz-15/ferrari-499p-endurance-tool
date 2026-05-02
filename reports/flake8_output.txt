@@ -1,0 +1,5 @@
+.\check_db.py:1:15: E401 multiple imports on one line
+.\check_db.py:14:101: E501 line too long (101 > 100 characters)
+.\dashboard\app.py:341:101: E501 line too long (102 > 100 characters)
+.\dashboard\app.py:345:101: E501 line too long (102 > 100 characters)
+.\dashboard\app.py:393:101: E501 line too long (105 > 100 characters)

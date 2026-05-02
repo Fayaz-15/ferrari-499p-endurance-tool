@@ -1,0 +1,17 @@
+fastf1
+pandas
+numpy
+plotly
+dash
+dash-bootstrap-components
+sqlalchemy
+matplotlib
+seaborn
+tqdm
+flask
+flask-cors
+pymongo
+flake8
+pylint
+pytest
+pytest-cov

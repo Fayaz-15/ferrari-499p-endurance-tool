@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+screenshots/
+*.db
+data/cache/
+reports/
+venv/
+.env

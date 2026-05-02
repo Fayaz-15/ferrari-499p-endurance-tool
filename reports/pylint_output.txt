@@ -1,0 +1,26 @@
+************* Module analysis.strategy_engine
+analysis\strategy_engine.py:13:0: R0914: Too many local variables (16/15) (too-many-locals)
+************* Module database.db_handler
+database\db_handler.py:24:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+database\db_handler.py:37:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+database\db_handler.py:66:0: R0903: Too few public methods (0/2) (too-few-public-methods)
+************* Module ingestion.fetch_session_data
+ingestion\fetch_session_data.py:71:11: W0718: Catching too general exception Exception (broad-exception-caught)
+************* Module dashboard.app
+dashboard\app.py:341:0: C0301: Line too long (102/100) (line-too-long)
+dashboard\app.py:345:0: C0301: Line too long (102/100) (line-too-long)
+dashboard\app.py:393:0: C0301: Line too long (105/100) (line-too-long)
+dashboard\app.py:305:0: R0914: Too many local variables (16/15) (too-many-locals)
+************* Module api.app
+api\app.py:1:0: R0801: Similar lines in 2 files
+==analysis.stint_analysis:[22:27]
+==analysis.strategy_engine:[27:32]
+        laps = db.query(LapData).filter_by(
+            session_id=session_id,
+            driver_number=driver_number,
+            is_pit_in_lap=False,
+            is_pit_out_lap=False (duplicate-code)
+
+------------------------------------------------------------------
+Your code has been rated at 9.82/10 (previous run: 9.82/10, +0.00)
+

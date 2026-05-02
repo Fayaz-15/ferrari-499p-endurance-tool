@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.5.0 -- E:\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: E:\temp\ferrari\ferrari_endurance_tool
+plugins: anyio-4.12.1, dash-2.18.1, langsmith-0.7.9, cov-7.1.0
+collecting ... collected 12 items
+
+tests/test_tool_reliability.py::test_db_has_106_laps PASSED              [  8%]
+tests/test_tool_reliability.py::test_both_drivers_present PASSED         [ 16%]
+tests/test_tool_reliability.py::test_db_insert_query_round_trip PASSED   [ 25%]
+tests/test_tool_reliability.py::test_anomaly_detection_triggers PASSED   [ 33%]
+tests/test_tool_reliability.py::test_data_completeness_above_95 PASSED   [ 41%]
+tests/test_tool_reliability.py::test_no_critical_anomalies PASSED        [ 50%]
+tests/test_tool_reliability.py::test_lap_times_realistic PASSED          [ 58%]
+tests/test_tool_reliability.py::test_stint_data_valid PASSED             [ 66%]
+tests/test_tool_reliability.py::test_processing_time_under_60s PASSED    [ 75%]
+tests/test_tool_reliability.py::test_api_health_endpoint PASSED          [ 83%]
+tests/test_tool_reliability.py::test_api_laps_endpoint PASSED            [ 91%]
+tests/test_tool_reliability.py::test_api_anomalies_endpoint PASSED       [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.5-final-0 _______________
+
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+analysis\__init__.py                  0      0   100%
+analysis\reliability_monitor.py      61     52    15%   16-35, 40-70, 75-90, 103-150, 160-161
+analysis\stint_analysis.py           16     16     0%   7-75
+analysis\strategy_engine.py          43     37    14%   20-95, 102-103
+api\__init__.py                       0      0   100%
+api\app.py                           87     36    59%   50-51, 62-84, 95-101, 156-162, 168-169, 178-179, 190-193, 199-202, 206
+check_db.py                          18     18     0%   1-18
+config.py                            17      0   100%
+dashboard\__init__.py                 0      0   100%
+dashboard\app.py                    189    189     0%   7-506
+database\__init__.py                  0      0   100%
+database\db_handler.py               69     13    81%   83-89, 101-103, 114-116
+database\mongo_handler.py            59     36    39%   31-33, 45-60, 69-83, 95-102, 111-117, 121-123
+ingestion\__init__.py                 0      0   100%
+ingestion\fetch_session_data.py      58     58     0%   7-114
+main.py                              57     57     0%   7-116
+scripts\__init__.py                   0      0   100%
+tests\__init__.py                     0      0   100%
+tests\conftest.py                    23      0   100%
+tests\test_tool_reliability.py       58      0   100%
+visualisation\__init__.py             0      0   100%
+visualisation\static_charts.py       78     78     0%   7-135
+---------------------------------------------------------------
+TOTAL                               833    590    29%
+Coverage HTML written to dir reports/coverage_html
+============================= 12 passed in 0.84s ==============================

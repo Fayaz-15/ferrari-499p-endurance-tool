@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # Data Pipeline: Ingests telemetry and populates databases
+  pipeline:
+    build: .
+    command: python main.py
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/
+    volumes:
+      - ./database:/app/database
+      - ./data:/app/data
+      - ./screenshots:/app/screenshots
+    depends_on:
+      - mongodb
+
+  # Engineer Dashboard: Plotly Dash interface
+  dashboard:
+    build: .
+    command: python dashboard/app.py
+    ports:
+      - "8050:8050"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/
+    volumes:
+      - ./database:/app/database
+    depends_on:
+      - pipeline
+
+  # REST API: Flask service for data access
+  api:
+    build: .
+    command: python api/app.py
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/
+    volumes:
+      - ./database:/app/database
+    depends_on:
+      - pipeline
+
+  # Secondary Data Store: MongoDB
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
